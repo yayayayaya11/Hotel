@@ -1,0 +1,82 @@
+<!--
+    Страница конкретного отеля.
+    Требование 2.3: возможность оставить отзыв, с отдельными оценками
+    за каждый элемент (чистота, сервис, расположение, цена/качество).
+-->
+<Window x:Class="HotelReviews.HotelDetailsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Страница отеля" Height="650" Width="750"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="15">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>     <!-- левая колонка: инфо + список отзывов -->
+            <ColumnDefinition Width="300"/>   <!-- правая колонка: форма нового отзыва -->
+        </Grid.ColumnDefinitions>
+
+        <!-- ===================== ЛЕВАЯ ЧАСТЬ ===================== -->
+        <Grid Grid.Column="0" Margin="0 0 15 0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/> <!-- название отеля -->
+                <RowDefinition Height="Auto"/> <!-- инфо об отеле -->
+                <RowDefinition Height="Auto"/> <!-- заголовок "Отзывы" -->
+                <RowDefinition Height="*"/>    <!-- список отзывов -->
+            </Grid.RowDefinitions>
+
+            <TextBlock x:Name="HotelNameText" Grid.Row="0" FontSize="22" FontWeight="Bold" Margin="0 0 0 5"/>
+            <TextBlock x:Name="HotelInfoText" Grid.Row="1" TextWrapping="Wrap" Margin="0 0 0 15" Foreground="#444"/>
+
+            <TextBlock Grid.Row="2" Text="Отзывы гостей:" FontWeight="Bold" Margin="0 0 0 8"/>
+
+            <!--
+                ListBox со списком отзывов. Используем ItemTemplate, чтобы
+                каждый отзыв красиво показывал автора, 4 оценки и комментарий.
+            -->
+            <ListBox x:Name="ReviewsList" Grid.Row="3" BorderThickness="1">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Border BorderBrush="#DDD" BorderThickness="0 0 0 1" Padding="0 8">
+                            <StackPanel>
+                                <TextBlock Text="{Binding AuthorName}" FontWeight="Bold"/>
+                                <TextBlock>
+                                    <Run Text="Чистота: "/><Run Text="{Binding CleanlinessRating}"/>
+                                    <Run Text="  Сервис: "/><Run Text="{Binding ServiceRating}"/>
+                                    <Run Text="  Расположение: "/><Run Text="{Binding LocationRating}"/>
+                                    <Run Text="  Цена/качество: "/><Run Text="{Binding ValueForMoneyRating}"/>
+                                </TextBlock>
+                                <TextBlock Text="{Binding Comment}" TextWrapping="Wrap" Margin="0 3 0 0"/>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Grid>
+
+        <!-- ===================== ПРАВАЯ ЧАСТЬ: форма нового отзыва ===================== -->
+        <Border Grid.Column="1" BorderBrush="#CCC" BorderThickness="1" Padding="12">
+            <StackPanel>
+                <TextBlock Text="Оставить отзыв" FontWeight="Bold" FontSize="16" Margin="0 0 0 15"/>
+
+                <!-- Для каждого критерия - отдельная подпись и отдельный ComboBox с оценкой 1-5 -->
+                <TextBlock Text="Чистота:" Margin="0 0 0 3"/>
+                <ComboBox x:Name="CleanlinessCombo" Margin="0 0 0 10"/>
+
+                <TextBlock Text="Сервис:" Margin="0 0 0 3"/>
+                <ComboBox x:Name="ServiceCombo" Margin="0 0 0 10"/>
+
+                <TextBlock Text="Расположение:" Margin="0 0 0 3"/>
+                <ComboBox x:Name="LocationCombo" Margin="0 0 0 10"/>
+
+                <TextBlock Text="Цена/качество:" Margin="0 0 0 3"/>
+                <ComboBox x:Name="ValueCombo" Margin="0 0 0 10"/>
+
+                <TextBlock Text="Комментарий:" Margin="0 0 0 3"/>
+                <TextBox x:Name="CommentBox" Height="70" TextWrapping="Wrap"
+                         AcceptsReturn="True" VerticalScrollBarVisibility="Auto" Margin="0 0 0 15"/>
+
+                <Button Content="Отправить отзыв" Height="35" Click="SubmitReview_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
